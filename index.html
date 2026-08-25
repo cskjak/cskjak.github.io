@@ -339,6 +339,46 @@
     padding: 3px 8px; border-radius: 4px;
     border: 1px solid rgba(200,245,96,0.2);
   }
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    border-color: rgba(200,245,96,0.22);
+  }
+  .project-card.featured:hover {
+    border-color: rgba(200,245,96,0.45);
+  }
+  .featured-main { padding: 2.25rem; }
+  .featured-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--accent); letter-spacing: 0.15em;
+    display: inline-block; margin-bottom: 1rem;
+    padding: 3px 8px; border-radius: 4px;
+    background: rgba(200,245,96,0.08);
+    border: 1px solid rgba(200,245,96,0.25);
+  }
+  .featured-main .project-title { font-size: 1.5rem; }
+  .featured-side {
+    border-left: 1px solid var(--border);
+    background: linear-gradient(150deg, rgba(124,109,250,0.06), rgba(200,245,96,0.04));
+    padding: 2.25rem 2rem;
+    display: flex; flex-direction: column; justify-content: center; gap: 1.4rem;
+  }
+  .stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.45rem; color: var(--accent); line-height: 1.2;
+  }
+  .stat-label {
+    font-size: 0.8rem; color: var(--muted); margin-top: 4px; line-height: 1.5;
+  }
+  @media (max-width: 860px) {
+    .project-card.featured { grid-template-columns: 1fr; }
+    .featured-side {
+      border-left: none; border-top: 1px solid var(--border);
+      padding: 1.75rem;
+    }
+    .featured-main { padding: 1.75rem; }
+  }
   .project-body { padding: 1.5rem; }
   .project-tags {
     display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem;
@@ -559,13 +599,41 @@
 <section id="projects">
   <span class="section-tag">// 02. PROJECTS</span>
   <h2 class="section-title fade-up">만든 것들</h2>
-  <p class="section-desc fade-up">순수 HTML / CSS / JavaScript로 직접 설계하고 구현한 프론트엔드 프로젝트들.</p>
+  <p class="section-desc fade-up">데이터를 설계하고 질문에 답한 것부터, 화면을 직접 만든 것까지.</p>
   <div class="project-filter fade-up">
     <button class="filter-btn active" data-filter="all">전체</button>
     <button class="filter-btn" data-filter="solo">개인 프로젝트</button>
     <button class="filter-btn" data-filter="team">팀 프로젝트</button>
   </div>
   <div class="projects-grid fade-up">
+    <div class="project-card featured" data-type="solo">
+      <div class="featured-main">
+        <span class="featured-label">DATA · SQL ANALYSIS</span>
+        <div class="project-tags">
+          <span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">데이터 분석</span><span class="tag">윈도우 함수</span>
+        </div>
+        <div class="project-title">외식업 매장 운영 데이터 마트</div>
+        <div class="project-desc">54만 행을 직접 설계하고, 외식업에서 실제로 답이 급했던 질문들에 SQL로 답했습니다. 폐기 1억 6,972만원의 원인을 재료 한 가지로 좁혔고, 폐기를 원가에 반영하자 원가율 60%를 넘는 위험 메뉴가 1개에서 3개로 늘어났습니다. 질문마다 쿼리 · 실행 결과 · 해석을 함께 남겼습니다.</div>
+        <div style="display:flex; gap:1rem; margin-top:1.25rem;">
+          <a href="https://github.com/cskjak/restaurant-data-mart" class="project-link">자세히 보기 →</a>
+          <a href="https://github.com/cskjak/restaurant-data-mart" class="project-link" style="color:var(--muted);">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="featured-side">
+        <div>
+          <div class="stat-num">540,000+</div>
+          <div class="stat-label">직접 설계·생성한 행 · 18개월 · 매장 5곳</div>
+        </div>
+        <div>
+          <div class="stat-num">₩169,722,538</div>
+          <div class="stat-label">18개월간 버려진 재료비 · 원인은 재료 한 가지</div>
+        </div>
+        <div>
+          <div class="stat-num">1 &rarr; 3</div>
+          <div class="stat-label">폐기를 원가에 넣자 늘어난 원가율 60% 초과 메뉴</div>
+        </div>
+      </div>
+    </div>
     <div class="project-card" data-type="solo">
       <div class="project-thumb">
         <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=600&q=80" alt="MBTI 성격 분석">
@@ -580,7 +648,7 @@
         <div class="project-desc">16가지 분기 로직을 순수 JS로 구현. 외부 라이브러리 없이 상태와 결과 계산을 직접 처리.</div>
         <div style="display:flex; gap:1rem;">
           <a href="mbti_test.html" class="project-link">자세히 보기 →</a>
-          <a href="https://github.com/cskjak/cskjak.github.io" class="project-link" style="color:var(--muted);">GitHub ↗</a>
+          <a href="https://github.com/cskjak/cskjak.github.io/blob/main/mbti_test.html" class="project-link" style="color:var(--muted);">GitHub ↗</a>
         </div>
       </div>
     </div>
@@ -598,7 +666,7 @@
         <div class="project-desc">세트·횟수 기반 볼륨과 1RM 계산 로직을 바닐라 JS로 구현. localStorage로 데이터 유지.</div>
         <div style="display:flex; gap:1rem;">
           <a href="strength_tracker.html" class="project-link">자세히 보기 →</a>
-          <a href="https://github.com/cskjak/cskjak.github.io" class="project-link" style="color:var(--muted);">GitHub ↗</a>
+          <a href="https://github.com/cskjak/cskjak.github.io/blob/main/strength_tracker.html" class="project-link" style="color:var(--muted);">GitHub ↗</a>
         </div>
       </div>
     </div>
@@ -616,25 +684,7 @@
         <div class="project-desc">Canvas API로 게임 루프·충돌 감지·적 경로를 순수 JS로 직접 구현한 브라우저 게임.</div>
         <div style="display:flex; gap:1rem;">
           <a href="tower_defense.html" class="project-link">자세히 보기 →</a>
-          <a href="https://github.com/cskjak/cskjak.github.io" class="project-link" style="color:var(--muted);">GitHub ↗</a>
-        </div>
-      </div>
-    </div>
-    <div class="project-card" data-type="solo">
-      <div class="project-thumb">
-        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="IronPass">
-        <div class="project-thumb-overlay"></div>
-        <div class="project-thumb-label">GYM · MANAGEMENT</div>
-      </div>
-      <div class="project-body">
-        <div class="project-tags">
-          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-        </div>
-        <div class="project-title">IronPass</div>
-        <div class="project-desc">헬스장 출석·멤버십·G오더 상품을 통합 관리하는 웹앱 UI 목업. 백엔드 구현 예정 (Java · Spring Boot · MySQL).</div>
-        <div style="display:flex; gap:1rem;">
-          <a href="IronPass.html" class="project-link">자세히 보기 →</a>
-          <a href="https://github.com/cskjak/cskjak.github.io" class="project-link" style="color:var(--muted);">GitHub ↗</a>
+          <a href="https://github.com/cskjak/cskjak.github.io/blob/main/tower_defense.html" class="project-link" style="color:var(--muted);">GitHub ↗</a>
         </div>
       </div>
     </div>
