@@ -276,28 +276,6 @@
   }
 
   /* ── Projects ── */
-  .project-filter {
-    display: flex; gap: 8px; margin-bottom: 2rem;
-    flex-wrap: wrap;
-  }
-  .filter-btn {
-    font-family: 'DM Mono', monospace; font-size: 11px;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 6px 18px; border-radius: 100px;
-    border: 1px solid var(--border); background: transparent;
-    color: var(--muted); cursor: none;
-    transition: all 0.2s;
-  }
-  .filter-btn:hover {
-    border-color: rgba(255,255,255,0.25); color: var(--text);
-  }
-  .filter-btn.active {
-    background: var(--accent); color: #0a0a0f;
-    border-color: var(--accent); font-weight: 500;
-  }
-  .project-card.hidden {
-    display: none;
-  }
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -401,6 +379,8 @@
     color: var(--accent); text-decoration: none;
     display: inline-flex; align-items: center; gap: 6px;
     transition: gap 0.2s;
+    /* 터치 영역 확보 - 보이는 크기는 그대로, 누를 수 있는 범위만 넓힘 */
+    padding: 10px 4px; margin: -10px -4px;
   }
   .project-link:hover { gap: 10px; }
 
@@ -600,11 +580,6 @@
   <span class="section-tag">// 02. PROJECTS</span>
   <h2 class="section-title fade-up">만든 것들</h2>
   <p class="section-desc fade-up">데이터를 설계하고 질문에 답한 것부터, 화면을 직접 만든 것까지.</p>
-  <div class="project-filter fade-up">
-    <button class="filter-btn active" data-filter="all">전체</button>
-    <button class="filter-btn" data-filter="solo">개인 프로젝트</button>
-    <button class="filter-btn" data-filter="team">팀 프로젝트</button>
-  </div>
   <div class="projects-grid fade-up">
     <div class="project-card featured" data-type="solo">
       <div class="featured-main">
@@ -652,42 +627,6 @@
         </div>
       </div>
     </div>
-    <div class="project-card" data-type="solo">
-      <div class="project-thumb">
-        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80" alt="헬스 로그">
-        <div class="project-thumb-overlay"></div>
-        <div class="project-thumb-label">FITNESS · TRACKER</div>
-      </div>
-      <div class="project-body">
-        <div class="project-tags">
-          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-        </div>
-        <div class="project-title">헬스 로그</div>
-        <div class="project-desc">세트·횟수 기반 볼륨과 1RM 계산 로직을 바닐라 JS로 구현. localStorage로 데이터 유지.</div>
-        <div style="display:flex; gap:1rem;">
-          <a href="strength_tracker.html" class="project-link">자세히 보기 →</a>
-          <a href="https://github.com/cskjak/cskjak.github.io/blob/main/strength_tracker.html" class="project-link" style="color:var(--muted);">GitHub ↗</a>
-        </div>
-      </div>
-    </div>
-    <div class="project-card" data-type="solo">
-      <div class="project-thumb">
-        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80" alt="타워 디펜스">
-        <div class="project-thumb-overlay"></div>
-        <div class="project-thumb-label">BROWSER · GAME</div>
-      </div>
-      <div class="project-body">
-        <div class="project-tags">
-          <span class="tag">JavaScript</span><span class="tag">Canvas</span>
-        </div>
-        <div class="project-title">타워 디펜스</div>
-        <div class="project-desc">Canvas API로 게임 루프·충돌 감지·적 경로를 순수 JS로 직접 구현한 브라우저 게임.</div>
-        <div style="display:flex; gap:1rem;">
-          <a href="tower_defense.html" class="project-link">자세히 보기 →</a>
-          <a href="https://github.com/cskjak/cskjak.github.io/blob/main/tower_defense.html" class="project-link" style="color:var(--muted);">GitHub ↗</a>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -697,6 +636,12 @@
   <div class="timeline fade-up">
     <div class="timeline-item">
       <div class="timeline-dot"></div>
+      <div class="timeline-date">2026 — 현재</div>
+      <div class="timeline-title">SQL 데이터 분석 프로젝트</div>
+      <div class="timeline-sub">외식업에서 일하며 답이 급했던 질문들을 데이터로 옮김. 매장 운영 데이터 마트를 직접 설계해 54만 행을 생성하고, 폐기·원가·인력 배치 질문에 SQL로 답하며 쿼리와 해석을 함께 남기는 중.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
       <div class="timeline-date">2024 — 현재</div>
       <div class="timeline-title">풀스택 개발 부트캠프</div>
       <div class="timeline-sub">HTML/CSS, JavaScript, Java, Spring Boot, Docker, Cloud, AI/LLM 과정 수료 중. 체계적인 커리큘럼과 실전 프로젝트 중심 학습.</div>
@@ -704,8 +649,8 @@
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-date">2024 — 2025</div>
-      <div class="timeline-title">프론트엔드 개인 프로젝트 3건</div>
-      <div class="timeline-sub">MBTI 성격 분석 · 헬스 로그 · 타워 디펜스 게임을 외부 라이브러리 없이 바닐라 JavaScript로 직접 설계·구현. UI부터 로직까지 전부 처음부터 완성.</div>
+      <div class="timeline-title">프론트엔드 개인 프로젝트</div>
+      <div class="timeline-sub">MBTI 성격 분석기를 외부 라이브러리 없이 바닐라 JavaScript로 구현. 분기 로직과 상태 관리를 직접 처리.</div>
     </div>
     <div class="timeline-item">
       <div class="timeline-dot"></div>
@@ -754,24 +699,9 @@
     }, 80);
   });
 
-  // 프로젝트 필터
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      document.querySelectorAll('.project-card').forEach(card => {
-        if (filter === 'all' || card.dataset.type === filter) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    });
-  });
 
   // 커서 hover 효과 — 링크·버튼 위에서 링이 커짐
-  const hoverTargets = document.querySelectorAll('a, button, .project-card, .skill-item, .contact-link, .filter-btn');
+  const hoverTargets = document.querySelectorAll('a, button, .project-card, .skill-item, .contact-link');
   hoverTargets.forEach(el => {
     el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
     el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
